@@ -8,7 +8,7 @@ An end-to-end analysis of footfall, spending power, competition and commercial p
 142 areas of Paris and its inner suburbs (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne), built on French
 open data and delivered as an interactive dashboard.
 
-**Live dashboard:** _link added after deployment_
+**Live dashboard:** [market-entry-explorer-paris-coffee-shops.streamlit.app](https://market-entry-explorer-paris-coffee-shops.streamlit.app/)
 
 ## Recommendation
 

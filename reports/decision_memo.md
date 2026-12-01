@@ -44,4 +44,4 @@ near-Paris property prices (€9,849 per m²).
 - Resident data understates daytime demand; collect footfall counts near stations and office areas.
 - Next step: shortlist two or three streets per town and visit available premises.
 
-Interactive analysis: Market Entry Explorer dashboard · Code and data: github.com/Ashki777/market-entry-explorer
+Interactive analysis: https://market-entry-explorer-paris-coffee-shops.streamlit.app · Code and data: https://github.com/Ashki777/market-entry-explorer
