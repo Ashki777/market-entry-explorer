@@ -1,0 +1,22 @@
+# Big raw data: never on GitHub (re-download with .\run.ps1 data)
+data/raw/
+*.part
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+# Personal exploration notebooks (not published)
+notebooks/scratch/
+
+# Secrets and editor files
+.env
+.streamlit/secrets.toml
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,72 @@
+# Raw data sources for the Market Entry Explorer.
+#
+# Every file is PINNED to one release so that results can be reproduced.
+# `pinned_url` is used by default. If it ever disappears (404), the download
+# script falls back to the data.gouv.fr API and finds the file by its title.
+# Run `.\run.ps1 data -Latest` to ignore pins and fetch the newest release.
+#
+# Pinned on 2026-11-29.
+
+departements: ["75", "92", "93", "94"]
+
+sources:
+  # INSEE Sirene: every establishment in France, open and closed, since 1973.
+  # Stock of 1 Nov 2026, still using NAF rev. 2 codes (NAF 2025 arrives Jan 2027).
+  sirene_etablissements:
+    kind: datagouv
+    dataset_id: 5b7ffc618b4c4169d30727e0
+    title_pattern: 'StockEtablissement - .*format parquet'
+    pinned_url: https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/20261103-101714/stock-stocketablissement-parquet.parquet
+    file: sirene_etablissements.parquet
+    approx_size_mb: 2130
+
+  # Monthly file: the old release is removed when a new one comes out.
+  # INSEE: x/y coordinates of each establishment (Lambert-93, EPSG:2154), joined on siret.
+  sirene_geoloc:
+    kind: datagouv
+    dataset_id: 61d5e2d372a52d9f9411ff88
+    title_pattern: 'g.olocalisation .tablissements - .*format parquet'
+    pinned_url: https://static.data.gouv.fr/resources/geolocalisation-des-etablissements-du-repertoire-sirene-pour-les-etudes-statistiques/20261123-064215/geoloc-geolocalisationetablissement-sirene-pour-etudes-statistiques-parquet.parquet
+    file: sirene_geoloc.parquet
+    approx_size_mb: 780
+
+  # DGFiP / Etalab: property sales (DVF géolocalisées), one national file per year.
+  dvf_2022:
+    kind: datagouv
+    dataset_id: 5cc1b94a634f4165e96436c1
+    title_pattern: '^DVF 2022$'
+    pinned_url: https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/20261020-114218/full-2022.csv.gz
+    file: dvf_2022.csv.gz
+    approx_size_mb: 135
+  dvf_2023:
+    kind: datagouv
+    dataset_id: 5cc1b94a634f4165e96436c1
+    title_pattern: '^DVF 2023$'
+    pinned_url: https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/20261020-114336/full-2023.csv.gz
+    file: dvf_2023.csv.gz
+    approx_size_mb: 112
+  dvf_2024:
+    kind: datagouv
+    dataset_id: 5cc1b94a634f4165e96436c1
+    title_pattern: '^DVF 2024$'
+    pinned_url: https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/20261020-114532/full-2024.csv.gz
+    file: dvf_2024.csv.gz
+    approx_size_mb: 102
+  dvf_2025:
+    kind: datagouv
+    dataset_id: 5cc1b94a634f4165e96436c1
+    title_pattern: '^DVF 2025$'
+    pinned_url: https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/20261020-114721/full-2025.csv.gz
+    file: dvf_2025.csv.gz
+    approx_size_mb: 111
+
+  # INSEE Filosofi 2023 (published Aug 2026): median income and poverty rate, all geographic levels.
+  # Extracted to data/raw/filosofi_communes.csv on first use (src/data.py).
+  filosofi:
+    kind: url
+    pinned_url: https://www.insee.fr/fr/statistiques/fichier/8984752/FILOSOFI_CC_csv.zip
+    file: filosofi_2023_cc_csv.zip
+    approx_size_mb: 5
+
+# Commune names, population and boundaries come from geo.api.gouv.fr
+# (src/ingest/geo.py), so they need no entry here.

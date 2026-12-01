@@ -1,0 +1,9 @@
+# Everything needed to download the data, rebuild the marts, run the notebooks and the tests
+-r requirements.txt
+duckdb>=1.1
+requests>=2.32
+pyyaml>=6.0
+matplotlib>=3.9
+pytest>=8.0
+ruff>=0.6
+ipykernel>=6.29
